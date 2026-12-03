@@ -472,7 +472,7 @@ button.pill.tag{cursor:pointer}
 .btn .ic{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .btn.cta{width:100%;justify-content:center;min-height:52px;font-size:16px;border-radius:14px}
 /* Stadium-Farben */
-.st-larva{--c:var(--larva);--cs:var(--larva-soft)} .st-burrow{--c:var(--burrow);--cs:var(--burrow-soft)} .st-pupa{--c:var(--pupa);--cs:var(--pupa-soft)}
+.st-burrow .row .s{white-space:normal} .st-larva{--c:var(--larva);--cs:var(--larva-soft)} .st-burrow{--c:var(--burrow);--cs:var(--burrow-soft)} .st-pupa{--c:var(--pupa);--cs:var(--pupa-soft)}
 .st-imago{--c:var(--imago);--cs:var(--imago-soft)} .st-egg{--c:var(--egg);--cs:var(--egg-soft)} .st-dead{--c:var(--dead);--cs:var(--dead-soft)}
 .st-unk,.st-neutral{--c:var(--muted);--cs:var(--sunk)} .st-accent{--c:var(--accent);--cs:var(--accent-soft)} .st-crit{--c:var(--crit);--cs:var(--crit-soft)}
 .pill.st{background:var(--cs);color:var(--c);font-family:var(--f-body);font-weight:600;padding:2px 10px 2px 8px;gap:6px}
@@ -602,7 +602,7 @@ button.kpi:active{transform:scale(.98)}
 <script>
 "use strict";
 /* ============ Konstanten ============ */
-const APP_VERSION = "5.47.1";
+const APP_VERSION = "5.48.0";
 /* Läuft das Raupenbuch als Android-App (Capacitor)? Dann gibt es native Plugins statt Browser-Funktionen. */
 const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 const WEB_URL = "https://sparxfuna.github.io/raupenbuch/", APK_URL = "https://github.com/SparxFuna/raupenbuch/releases/latest/download/raupenbuch.apk";
@@ -623,6 +623,7 @@ const ET = {
   stadium:      {l:"Stadium festgelegt", stage:d=>d.to||null},
   eingegraben:  {l:"Eingegraben", stage:()=>"vorpuppe"},
   verpuppt:     {l:"Verpuppt", stage:()=>"puppe"},
+  ausgegraben:  {l:"Ausgegraben (Puppe)", stage:()=>"puppe"},
   falterschlupf:{l:"Falter geschlüpft", stage:()=>"falter"},
   geschlecht:   {l:"Geschlecht bestimmt"},
   gewicht:      {l:"Gewogen"},
@@ -688,7 +689,7 @@ const I18N_EN = {
   "Raupi – Minispiel":"Raupi – mini game","eine eigene kleine Raupe füttern und großziehen":"feed and raise your own little caterpillar","Füttern":"Feed","Honig geben":"Give honey","Saubermachen":"Clean up","Streicheln":"Pet","Ball spielen":"Play ball","Tanzen":"Dance","Eier legen lassen":"Let her lay eggs","Umbenennen":"Rename","Neu anfangen":"Start over","Satt":"Fed","Laune":"Mood","Gesundheit":"Health","Bis zur Häutung":"Until next moult","Entwicklung":"Development","Lebenslauf":"Life","Pssst – nicht stören!":"Shhh – don't disturb!","Eine neue Raupe ist geschlüpft!":"A new caterpillar has hatched!","Frühere Generationen":"Earlier generations","Name der neuen Raupe":"Name of the new caterpillar","Los geht's":"Let's go","Neu anfangen?":"Start over?","Die jetzige Raupe verschwindet. Frühere Generationen bleiben im Album.":"The current caterpillar disappears. Earlier generations stay in the album.",
   "In welche Box?":"Which box?","– keine Box –":"– no box –","+ Neue Box …":"+ New box …","Name der neuen Box":"Name of the new box","Raupen umsetzen":"Move larvae","Aus":"From","In":"To","Nur Tiere vom Schlupftag":"Only animals hatched on","alle":"all","Umsetzen":"Move","umsetzen":"move","nach Stadium":"by stage","nach Box":"by box","Ohne Box":"No box","Das ist dieselbe Box":"That's the same box","Keine Tiere":"No animals",
   "Herkunft der Tiere":"Origin of the animals","Gelege dieser Falter":"Clutches of these moths","Noch keine. Sobald Falter aus diesem Ansatz Eier legen, trag sie hier ein.":"None yet. Once moths from this brood lay eggs, record them here.",
-  "Zucht":"Breeding","Guten Morgen!":"Good morning!","Guten Abend!":"Good evening!","Jetzt dran":"Now","richtet sich nach deinen Stadien":"follows your current stages","jetzt in":"now in","Welche Tiere? (älteste zuerst)":"Which animals? (oldest first)","Wann genau, weiß ich nicht – Datum schätzen":"Not sure exactly when – estimate the date","Zeitraum seit Schlupf bzw. letztem Eintrag":"Range since hatching or last entry","Richtwert: Tage je Raupenstadium":"Guide value: days per larval instar","Keine Tiere vor":"No animals before","Änderbar unter Mehr → Arten.":"Change under More → Species.","Datum schätzen (Schlupftag + Richtwerte der Art)":"Estimate date (hatch day + species guide values)","Geschätzt gespeichert":"Saved as estimate","Häutung eintragen":"Record moult","Vergessen einzutragen? Zeitraum seit dem letzten Eintrag":"Forgot to record it? Range since the last entry","Kein früherer Eintrag gefunden – bitte „Von“ selbst setzen.":"No earlier entry found – please set “From” yourself.","Merkmale & Tags":"Features & tags","+ Merkmal":"+ Feature","Bein fehlt":"Leg missing","Fühler beschädigt":"Antenna damaged","Flügel beschädigt":"Wing damaged","Hat Eier gelegt":"Laid eggs","Gepaart":"Mated","Schwächelt":"Weakening","Zum Zuchtansatz":"Go to brood","Gelege ansehen":"View clutches","Gelege eintragen":"Record clutch","Falter zuordnen":"Assign moths",
+  "Zucht":"Breeding","Guten Morgen!":"Good morning!","Guten Abend!":"Good evening!","Jetzt dran":"Now","richtet sich nach deinen Stadien":"follows your current stages","jetzt in":"now in","Welche Tiere? (älteste zuerst)":"Which animals? (oldest first)","Wann genau, weiß ich nicht – Datum schätzen":"Not sure exactly when – estimate the date","Zeitraum seit Schlupf bzw. letztem Eintrag":"Range since hatching or last entry","Richtwert: Tage je Raupenstadium":"Guide value: days per larval instar","Keine Tiere vor":"No animals before","Änderbar unter Mehr → Arten.":"Change under More → Species.","Datum schätzen (Schlupftag + Richtwerte der Art)":"Estimate date (hatch day + species guide values)","Geschätzt gespeichert":"Saved as estimate","Eingegraben erfassen":"Record burrowing","Ausgegraben":"Dug out","ausgraben ab":"dig out from","eingegraben":"burrowed","ab heute":"from today","nächste":"next","Tage ab Eingraben":"days after burrowing","weitere":"more","Eingegraben am":"Burrowed on","Sticker / Farbe":"Sticker / colour","z. B. grün, gelb 2":"e.g. green, yellow 2","weiterer Behälter":"another container","egal (älteste zuerst)":"any (oldest first)","Erde":"Soil","eingegraben gespeichert":"burrowings saved","Puppe gefunden, lebt":"Pupa found, alive","Puppe/Raupe tot":"Pupa/larva dead","Noch keine Puppe – wieder eingegraben":"No pupa yet – reburied","Ausgraben nach … Tagen ab Eingraben":"Dig out after … days from burrowing","Puppen ausgraben":"Dig out pupae","kann heute ausgegraben werden":"can be dug out today","Puppe kann ausgegraben werden":"pupa can be dug out","Puppen können ausgegraben werden":"pupae can be dug out","Raupen kommen aus":"Larvae come from","Ergebnis":"Result","Eine Zeile je Erdbehälter, so wie auf deinem Sticker. Die App legt dafür einen Behälter an und erinnert dich, wann du ausgraben kannst.":"One line per soil container, as on your sticker. The app creates a container for it and reminds you when you can dig out.","Häutung eintragen":"Record moult","Vergessen einzutragen? Zeitraum seit dem letzten Eintrag":"Forgot to record it? Range since the last entry","Kein früherer Eintrag gefunden – bitte „Von“ selbst setzen.":"No earlier entry found – please set “From” yourself.","Merkmale & Tags":"Features & tags","+ Merkmal":"+ Feature","Bein fehlt":"Leg missing","Fühler beschädigt":"Antenna damaged","Flügel beschädigt":"Wing damaged","Hat Eier gelegt":"Laid eggs","Gepaart":"Mated","Schwächelt":"Weakening","Zum Zuchtansatz":"Go to brood","Gelege ansehen":"View clutches","Gelege eintragen":"Record clutch","Falter zuordnen":"Assign moths",
   "Jeder Zuchtansatz ist die Zentrale für seine Tiere, Gelege und Auswertung.":"Each brood is the hub for its animals, clutches and stats.","+ Zuchtansatz":"+ Brood","Alle Gelege":"All clutches","Archiviert":"Archived","archiviert":"archived","Eltern aus":"Parents from","Stammt aus Gelege":"Comes from clutch","Nachzucht":"Offspring","Tot / beendet":"Dead / ended","Gelege dieser Falter":"Clutches of these moths","liegen noch":"still incubating","Bei welchem Gelege?":"Which clutch?","Auswertung":"Stats","noch keine Tiere":"no animals yet",
   "Gerade nichts Aktives. Leg im Tab Zucht einen Zuchtansatz an oder füge Tiere hinzu.":"Nothing active right now. Create a brood in the Breeding tab or add animals.","auch für mehrere Puppen gleichzeitig":"also for several pupae at once","wenn unklar ist, welcher Falter aus welcher Puppe kam":"when it's unclear which moth came from which pupa","Ab 2 Schlüpfen mit bekanntem Eingrabe- oder Verpuppungsdatum erscheint hier ein Schlupffenster.":"From 2 eclosions with known burrowing or pupation date, an eclosion window appears here.",
   "liegt seit heute":"incubating since today",
@@ -1591,6 +1592,7 @@ VIEWS.home = () => {
     return `<div class="small boxline">${e.map(([k,n])=>`<button class="linkbtn" data-go="box:${k}">${esc(S.containers[k].name)}: ${n}</button>`).join(" · ")}${none?` · <button class="linkbtn muted" data-go="box:_none">ohne Box: ${none}</button>`:""} · <button class="linkbtn" data-go="containers">Alle Boxen</button></div>`; };
   if(larvae.length) cards.push(`<div class="now st-larva"><div class="hd"><span class="ic">${ic2("larva")}</span><span><b>${larvae.length} ${larvae.length===1?"Raupe":"Raupen"}</b><span class="small muted">${esc(dist(larvae))} · ${esc(where(larvae))}</span></span></div>${boxLine(larvae)}
     <div class="btns"><button class="btn primary" data-act="moultMany">Häutung eintragen</button><button class="btn" ${toBrood(larvae)}>Zum Zuchtansatz</button></div></div>`);
+  { const dc = digCard(); if(dc) cards.push(dc); }
   if(pupae.length) cards.push(`<div class="now st-pupa"><div class="hd"><span class="ic">${ic2("pupa")}</span><span><b>${pupae.length} ${pupae.length===1?"Puppe":"Puppen"}</b><span class="small muted">${esc(dist(pupae))} · ${esc(where(pupae))}</span></span></div>
     ${fcs.length ? `<div class="list">${fcs.slice(0,4).map(([i,f])=>forecastRow(i,f)).join("")}</div>${fcs.length>4?`<span class="small muted">${fcs.length-4} weitere im Zuchtansatz</span>`:""}` : `<span class="small muted">Ab 2 Schlüpfen mit bekanntem Eingrabe- oder Verpuppungsdatum erscheint hier ein Schlupffenster.</span>`}
     <div class="btns"><button class="btn primary" data-act="eclosion">Falterschlupf erfassen</button><button class="btn" ${toBrood(pupae)}>Zum Zuchtansatz</button></div></div>`);
@@ -1625,6 +1627,8 @@ function insights(){
   const out = [], memo = {}, E_ = LANG==="en";
   const ref = (spId, k) => memo[spId+"|"+k] ||= speciesStageDays(spId, k);
   const alive = all("individuals").filter(isAlive), spN = sp => speciesShort(sp);
+  // 0) Puppen ausgraben
+  { const dl = digList().filter(x=>x.days<=0); if(dl.length) out.push({id:"dig:"+dl.map(x=>x.i.id).join(","), c:"burrow", p:11, t:E_?`${dl.length} pupa(e) can be dug out: ${dl.slice(0,4).map(x=>x.label).join(", ")}${dl.length>4?" …":""}`:`${dl.length} ${dl.length===1?"Puppe kann":"Puppen können"} ausgegraben werden: ${dl.slice(0,4).map(x=>x.label).join(", ")}${dl.length>4?" …":""}`}); }
   // 1) Schlupffenster der Puppen
   const fc = alive.map(i=>[i,forecast(i)]).filter(([,f])=>f && !f.insufficient);
   const inWin = fc.filter(([,f])=>f.state==="im"), soon = fc.filter(([,f])=>f.state==="vor").sort((a,b)=>a[1].from-b[1].from);
@@ -1707,6 +1711,7 @@ function evTitle(e){
   const d = e.data||{};
   switch(e.type){
     case "haeutung": return `Häutung → ${d.to||"?"}${d.est?" (geschätzt)":""}`;
+    case "ausgegraben": return "Ausgegraben – Puppe gefunden";
     case "verpuppt": return d.est ? "Verpuppt (geschätzt)" : "Verpuppt";
     case "stadium": return `Stadium: ${stageLabel(d.to)}`;
     case "geschlecht": return `Geschlecht: ${SEXL[d.sex||"u"]}${d.at?` (an ${d.at==="puppe"?"Puppe":d.at==="falter"?"Falter":"Raupe"})`:""}`;
@@ -2827,6 +2832,114 @@ function hatchGuess(i){
   if(m){ const d = `${(b?.startDate||todayISO()).slice(0,4)}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`; if(d <= todayISO()) return {d, src:"Boxname"}; }
   return b?.startDate ? {d:b.startDate.slice(0,10), src:"Start des Zuchtansatzes"} : null;
 }
+/* ===== Ausgraben: Erinnerung, wann eingegrabene Raupen als Puppen ausgegraben werden können =====
+   Richtwert je Art (Tage ab Eingraben). A. atropos: Raupe liegt ca. 1–2 Wochen als Vorpuppe in der Erde, danach braucht
+   die frische Puppe noch einige Tage zum Aushärten → 21 Tage als vorsichtiger Standard. Je Art änderbar (Mehr → Arten). */
+const DIG_DEFAULTS = {"acherontia atropos":21};
+function digDaysOf(sp){
+  if(sp?.digDays > 0) return {d:sp.digDays, src:"eigen"};
+  const def = DIG_DEFAULTS[(sp?.sci||"").toLowerCase().trim()]; if(def) return {d:def, src:"Richtwert"};
+  if(sp?.prepupaDays > 0) return {d:sp.prepupaDays + 7, src:"Vorpuppe + 7"};
+  return {d:21, src:"Standard"};
+}
+/* Alle eingegrabenen, noch nicht ausgegrabenen Tiere mit Fälligkeit */
+function digList(){
+  const today = todayISO();
+  return all("individuals").filter(i => isAlive(i) && firstEv(i,"eingegraben") && !firstEv(i,"ausgegraben") && !realPupation(i) && !firstEv(i,"falterschlupf"))
+    .map(i => { const b = firstEv(i,"eingegraben"), d0 = b.t0.slice(0,10), dd = digDaysOf(speciesOfInd(i)).d, due = b.data?.digFrom || addDays(d0, dd);
+      return {i, d0, due, days: Math.round((ms(due) - ms(today))/864e5), label: S.containers[i.containerId]?.name || i.name}; })
+    .sort((a,b) => a.due.localeCompare(b.due) || a.label.localeCompare(b.label, "de", {numeric:true}));
+}
+const digWhen = x => x.days <= 0 ? (x.days===0 ? tr("ab heute") : tr(`seit ${-x.days} ${-x.days===1?"Tag":"Tagen"}`)) : tr(`in ${x.days} ${x.days===1?"Tag":"Tagen"}`);
+function digCard(){
+  const L = digList(); if(!L.length) return "";
+  const due = L.filter(x=>x.days<=0), next = L.filter(x=>x.days>0);
+  const row = x => `<div class="row" style="cursor:default"><span class="main"><span class="t">${esc(x.label)}</span><span class="s">${esc(tr("eingegraben"))} ${dShort(x.d0)} · ${esc(tr("ausgraben ab"))} ${dShort(x.due)} (${esc(digWhen(x))})</span></span><button class="btn ${x.days<=0?"primary":""}" data-act="digOut" data-id="${x.i.id}" style="min-height:36px;padding:0 12px">${esc(tr("Ausgegraben"))}</button></div>`;
+  return `<div class="now st-burrow"><div class="hd"><span class="ic">${ic2("burrow")}</span><span><b>${due.length ? `${due.length} ${tr(due.length===1?"Puppe kann ausgegraben werden":"Puppen können ausgegraben werden")}` : tr(`${L.length} in der Erde`)}</b><span class="small muted">${next.length ? `${tr("nächste")}: ${dShort(next[0].due)} · ` : ""}${tr("Richtwert")} ${digDaysOf(speciesOfInd(L[0].i)).d} ${tr("Tage ab Eingraben")}</span></span></div>
+    <div class="list">${[...due, ...next].slice(0,6).map(row).join("")}</div>${L.length>6?`<span class="small muted">${L.length-6} ${tr("weitere")}</span>`:""}
+    <div class="btns"><button class="btn" data-act="burrowQuick">${tr("Eingegraben erfassen")}</button></div></div>`;
+}
+/* Schnell-Erfassung: je Erdbehälter Datum + Sticker (z. B. Farbe). Nimmt je Behälter eine Raupe aus der gewählten Box. */
+ACTS.burrowQuick = d => {
+  const brs = all("broods").filter(b => all("individuals").some(i => isAlive(i) && i.broodId===b.id && STG(currentStage(i))==="larva"));
+  const allBr = brs.length ? brs : all("broods"); if(!allBr.length){ toast("Lege zuerst einen Zuchtansatz an"); return; }
+  let bid = d.brood && allBr.some(b=>b.id===d.brood) ? d.brood : allBr[0].id;
+  const larvOf = b => all("individuals").filter(i => isAlive(i) && i.broodId===b && STG(currentStage(i))==="larva");
+  const rowHtml = k => `<div class="frow2 brow" data-k="${k}"><div class="f"><label>${tr("Eingegraben am")}</label><input type="date" class="bd" value="${todayISO()}"></div><div class="f"><label>${tr("Sticker / Farbe")}</label><input class="bl" placeholder="${esc(tr("z. B. grün, gelb 2"))}"></div></div>`;
+  const root = openSheet(`<h2>${tr("Eingegraben erfassen")}</h2>
+    <p class="muted" style="margin:0">${tr("Eine Zeile je Erdbehälter, so wie auf deinem Sticker. Die App legt dafür einen Behälter an und erinnert dich, wann du ausgraben kannst.")}</p>
+    ${allBr.length>1?fld.sel("bB","Zuchtansatz",allBr.map(b=>[b.id,b.name]),bid):""}
+    <div id="bFromW"></div>
+    <div id="bRows">${rowHtml(0)}</div>
+    <button type="button" class="btn ghost link" id="bAdd" style="align-self:flex-start">+ ${tr("weiterer Behälter")}</button>
+    <div class="hint" id="bInfo"></div>
+    <div class="btns"><button class="btn primary" id="ok">Speichern</button></div>`);
+  const fillFrom = () => {
+    const L = larvOf(bid), keys = [...new Set(L.map(boxKey))].sort(boxSort);
+    root.querySelector("#bFromW").innerHTML = keys.length ? fld.sel("bFrom", "Raupen kommen aus", [["", tr("egal (älteste zuerst)")], ...keys.map(k=>[k, `${k==="_none"?tr("ohne Box"):S.containers[k].name} (${L.filter(i=>boxKey(i)===k).length})`])], "") : "";
+    const sp = S.species[S.broods[bid]?.speciesId], dd = digDaysOf(sp);
+    root.querySelector("#bInfo").textContent = tr(`Ausgraben ab: Eingraben + ${dd.d} Tage (${dd.src==="eigen"?"dein Wert":"Richtwert"}, änderbar unter Mehr → Arten).`);
+  };
+  fillFrom();
+  const bb = root.querySelector("#bB"); if(bb) bb.addEventListener("change", () => { bid = bb.value; fillFrom(); });
+  let k = 1; root.querySelector("#bAdd").addEventListener("click", () => {
+    const last = [...root.querySelectorAll(".brow .bd")].pop()?.value || todayISO();
+    root.querySelector("#bRows").insertAdjacentHTML("beforeend", rowHtml(k++)); [...root.querySelectorAll(".brow .bd")].pop().value = last;
+  });
+  root.querySelector("#ok").addEventListener("click", async () => {
+    const rows = [...root.querySelectorAll(".brow")].map(r => ({d: r.querySelector(".bd").value, l: r.querySelector(".bl").value.trim()})).filter(r => r.d);
+    if(!rows.length){ toast("Bitte ein Datum wählen"); return; }
+    const from = val(root,"bFrom") || "";
+    const hd = i => hatchGuess(i)?.d || "9999";
+    let pool = larvOf(bid).filter(i => !from || boxKey(i)===from).sort((a,b)=>hd(a).localeCompare(hd(b)) || byName(a,b));
+    const b = S.broods[bid];
+    for(const r of rows){
+      let i = pool.shift();
+      if(!i){ const nm = nextAutoNames(b.speciesId, 1)[0]; const id = await store.put("individuals", {name:nm, broodId:bid}); i = S.individuals[id]; }
+      const cid = await store.put("containers", {name: r.l ? `${r.l} (${dShort(r.d)})` : `${tr("Erde")} ${dShort(r.d)}`, kind:"puppe", locationId: S.containers[i.containerId]?.locationId || null});
+      await store.put("events", {type:"umgesetzt", individualId:i.id, broodId:bid, ...makeTime("tag", r.d), data:{containerId:cid, from: i.containerId && S.containers[i.containerId] ? i.containerId : null}, note:""});
+      await store.put("individuals", {...S.individuals[i.id], containerId:cid});
+      await store.put("events", {type:"eingegraben", individualId:i.id, broodId:bid, ...makeTime("tag", r.d), data:{}, note: r.l ? tr(`Sticker: ${r.l}`) : ""});
+    }
+    closeSheet(); toast(`${rows.length} × ${tr("eingegraben gespeichert")}`); digNotify(true);
+  });
+};
+/* Ausgegraben: Puppe gefunden, tot, oder noch nicht verpuppt */
+ACTS.digOut = d => {
+  const i = S.individuals[d.id]; if(!i) return;
+  const b = firstEv(i,"eingegraben");
+  const root = openSheet(`<h2>${tr("Ausgegraben")}</h2><p class="muted" style="margin:-8px 0 0">${esc(S.containers[i.containerId]?.name || i.name)} · ${tr("eingegraben")} ${dDE(b.t0.slice(0,10))}</p>
+    ${fld.sel("dRes","Ergebnis",[["ok","Puppe gefunden, lebt"],["tot","Puppe/Raupe tot"],["noch","Noch keine Puppe – wieder eingegraben"]],"ok")}
+    <div class="f"><label for="dD">${tr("Datum")}</label><input id="dD" type="date" value="${todayISO()}"></div>
+    ${fld.area("dN","Notiz","","z. B. Gewicht, Farbe der Puppe")}
+    <div class="btns"><button class="btn primary" id="ok">Speichern</button></div>`);
+  root.querySelector("#ok").addEventListener("click", async () => {
+    const res = val(root,"dRes"), dd = val(root,"dD") || todayISO(), note = val(root,"dN");
+    if(res==="ok"){ for(const pe of estPupations(i)) await store.del("events", pe.id);
+      await store.put("events", {type:"ausgegraben", individualId:i.id, broodId:i.broodId, ...makeTime("tag", dd), data:{}, note}); }
+    else if(res==="tot") await store.put("events", {type:"tod", individualId:i.id, broodId:i.broodId, ...makeTime("tag", dd), data:{cause:"verpuppung", certainty:"vermutet", stage:currentStage(i)}, note});
+    else { // Termin verschieben: neuer Stichtag eine Woche später
+      await store.put("events", {...b, data:{...(b.data||{}), digFrom:addDays(dd, 7)}, note:(b.note?b.note+" · ":"")+tr("Ausgraben um eine Woche verschoben")}); }
+    closeSheet(); toast("Gespeichert"); digNotify(false);
+  });
+};
+/* Android-App: lokale Benachrichtigung am Ausgrabe-Tag um 9 Uhr (je Tag eine, mit allen Behältern) */
+async function digNotify(ask){
+  const LN = NATIVE && window.Capacitor?.Plugins?.LocalNotifications; if(!LN) return;
+  try {
+    let p = await LN.checkPermissions();
+    if(p.display !== "granted" && ask) p = await LN.requestPermissions();
+    if(p.display !== "granted") return;
+    const pend = await LN.getPending(); const old = (pend.notifications||[]).filter(n => n.id >= 7000 && n.id < 8000);
+    if(old.length) await LN.cancel({notifications: old.map(n => ({id:n.id}))});
+    const byDay = {}; for(const x of digList()) if(x.days > 0) (byDay[x.due] ||= []).push(x.label);
+    const notes = Object.entries(byDay).slice(0, 60).map(([day, labels], k) => ({id: 7000 + k, title: tr("Puppen ausgraben"),
+      body: `${labels.length} × ${tr("kann heute ausgegraben werden")}: ${labels.slice(0,4).join(", ")}${labels.length>4?" …":""}`,
+      schedule: {at: new Date(`${day}T09:00:00`), allowWhileIdle: true}}));
+    if(notes.length) await LN.schedule({notifications: notes});
+  } catch(e){ console.warn("Benachrichtigung", e); }
+}
+if(NATIVE) window.addEventListener("load", () => setTimeout(() => digNotify(false), 4000));
 ACTS.moultMany = d => {
   const LAR = LARK;
   const larv = b => all("individuals").filter(i => isAlive(i) && i.broodId===b && LAR.includes(currentStage(i))).sort(byName);
@@ -4356,13 +4469,14 @@ ACTS.editSpecies = d => {
   const root = openSheet(`<h2>${s?"Art bearbeiten":"Neue Art"}</h2>${fld.text("sSci","Wissenschaftlicher Name",s?.sci||"","Gattung art")}${fld.text("sDe","Deutscher Name",s?.de||"")}${fld.text("sEn","Englischer Name",s?.en||SP_EN[s?.sci]||"")}
     <div class="frow2">${fld.text("sFam","Familie",s?.family||"","z. B. Sphingidae")}${fld.num("sInst","Larvenstadien",s?.instars||5,"1")}</div>
     ${fld.num("sPre","Richtwert: Tage vom Eingraben bis zur Verpuppung",s?.prepupaDays??"","1")}
+    <div class="f"><label for="sDig">${tr("Ausgraben nach … Tagen ab Eingraben")}</label><input id="sDig" type="number" min="1" step="1" inputmode="numeric" value="${s?.digDays??""}" placeholder="${digDaysOf({...(s||{}), digDays:null}).d}"></div>
     ${fld.hint(s?(()=>{ const v=prepupaDurations(s.id); return v.length?`Deine Tiere: ${v.length} Wert(e), Median ${fmtN(median(v),1)} Tage${v.length>=2?" – dieser Median wird statt des Richtwerts verwendet":""}.`:"Noch keine eigenen Werte mit sicherem Verpuppungsdatum."; })():"")}
     ${(()=>{ const D = instarDays(s || {instars:5}); const auto = k => { const x = D.find(y=>y.k===k); if(x?.src==="eigen"){ const t = {...(s||{}), instarDays:null}; return instarDays(t).find(y=>y.k===k); } return x; };
       return `<div class="f"><span class="lab">Richtwert: Tage je Raupenstadium</span><div class="frow2" style="grid-template-columns:repeat(${D.length},1fr)">${D.map((x,ix)=>{ const a = auto(x.k); return `<div class="f"><label for="sId${ix}">${x.k}</label><input id="sId${ix}" type="number" min="1" step="1" inputmode="numeric" value="${s?.instarDays?.[ix]??""}" placeholder="${a?.d??""}"></div>`; }).join("")}</div></div>
       ${fld.hint("Leer lassen = automatisch: ab 3 eigenen Werten der Median deiner Tiere, sonst der eingebaute Richtwert (grau). Wird zum Schätzen vergessener Häutungen genutzt.")}`; })()}
     <div class="btns"><button class="btn primary" id="ok">Speichern</button>${s&&!all("broods").some(b=>b.speciesId===s.id)?`<button class="btn danger" id="del">Löschen</button>`:""}</div>`);
   root.querySelector("#ok").onclick = async () => { const sci=val(root,"sSci"); if(!sci){toast("Bitte Namen eingeben");return;}
-    const idays = [...root.querySelectorAll('[id^="sId"]')].map(x => +x.value > 0 ? Math.round(+x.value) : null); await store.put("species",{...(s||{}), sci, de:val(root,"sDe"), en:val(root,"sEn")||undefined, family:val(root,"sFam"), instars:+val(root,"sInst")||5, prepupaDays: val(root,"sPre")!=="" ? Math.max(0,parseInt(val(root,"sPre"),10)||0) : undefined, instarDays: idays.some(x=>x) ? idays : undefined}); closeSheet(); };
+    const idays = [...root.querySelectorAll('[id^="sId"]')].map(x => +x.value > 0 ? Math.round(+x.value) : null); await store.put("species",{...(s||{}), sci, de:val(root,"sDe"), en:val(root,"sEn")||undefined, family:val(root,"sFam"), instars:+val(root,"sInst")||5, prepupaDays: val(root,"sPre")!=="" ? Math.max(0,parseInt(val(root,"sPre"),10)||0) : undefined, instarDays: idays.some(x=>x) ? idays : undefined, digDays: +val(root,"sDig") > 0 ? Math.round(+val(root,"sDig")) : undefined}); closeSheet(); };
   const del = root.querySelector("#del"); if(del) del.onclick = async () => { await store.del("species",s.id); closeSheet(); };
 };
 ACTS.editSource = d => {
